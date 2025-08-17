@@ -1,0 +1,6 @@
+.gridStyle{
+    display: grid;
+    width: 80%;
+    grid-template-columns: repeat(3,1fr);
+    gap: 10px;
+}

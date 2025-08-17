@@ -1,0 +1,40 @@
+
+{
+    "items": [
+      
+        {
+          "id": 1,
+          "image": "images/1.jpg",
+          "company": "Carlton London",
+          "item_name": "Rhodium-Plated CZ Floral Studs",
+          "original_price": 1000,
+          "current_price": 600,
+          "discount_percentage": 40,
+          "return_period": 14,
+          "rating": { "stars": 4.3, "count": 24 }
+
+          
+        },
+        {
+          "id": 2,
+          "image": "images/2.jpg",
+          "company": "CUKOO",
+          "item_name": "Women Padded Halter Neck Swimming Dress",
+          "original_price": 500,
+          "current_price": 400,
+          "discount_percentage": 20,
+          "return_period": 14,
+          "rating": { "stars": 4.3, "count": 24 }
+        },
+        {
+          "id": 3,
+          "image": "images/3.jpg",
+          "company": "NUEVOSDAMAS",
+          "item_name": "Women Red & White Printed A-Line Knee-Length Skirts",
+          "original_price": 2000,
+          "current_price": 1400,
+          "discount_percentage": 30,
+          "return_period": 14,
+          "rating": { "stars": 4.3, "count": 24 }
+
+        }]}

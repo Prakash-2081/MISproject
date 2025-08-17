@@ -1,0 +1,7 @@
+.box{
+    width: 280px;
+}
+.TwoBtnStyle{
+    display: flex;
+    justify-content: space-between;
+}

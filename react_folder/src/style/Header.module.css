@@ -1,0 +1,17 @@
+.bagStyle{
+    width: 8px;
+    position: relative;
+    right: 29px;
+    top: 1px;
+    /* background-color: red; */
+}
+.userNameStyle{
+    /* background-color: #fff; */
+    /* border-radius: 10px; */
+    padding: 5px;
+    margin: 1px 5px 5px 86px;
+    display: flex;
+    box-shadow: 8px 0px 20px #888888;
+
+
+}

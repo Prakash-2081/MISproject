@@ -13,7 +13,7 @@ const signupValidation=(req,res,next)=>{
     }
     next();
 }
-
+    
 const loginValidation=(req,res,next)=>{
     const Schema=Joi.object({
         email:Joi.string().email().required(),

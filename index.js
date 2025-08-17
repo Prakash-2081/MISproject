@@ -1,36 +1,28 @@
-const importedRouter=require('./router/router')
-
-const importedRouter2=require('./router/userRouter')
-const express = require("express");
-const path = require("path");
+const express = require('express');
+const cors = require('cors');
 const mongoose = require('mongoose');
-require("dotenv").config();
-const server = express();
-const cors=require('cors');
-server.use(cors())
-server.use(express.json());
+require('dotenv').config();
 
-main().catch(err => console.log(err));
+const app = express();
 
-async function main() {
-  try {
-    await mongoose.connect('mongodb://127.0.0.1:27017/ecommerce');
-    console.log('Database connected successfully');
-  } catch (err) {
-    console.error('Database connection failed', err);
-    process.exit(1); // Stop the server if the DB connection fails
-  }
-}
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
+// Routes
+const authRoutes =  require("./router/userRouter");
+const productRoutes = require("./router/router");
 
-  // 
-server.use(express.static(path.join(__dirname, "dist")));
+app.use('/auth', authRoutes);
+app.use('/products', productRoutes); // This connects your product routes
 
-server.use('/auth',importedRouter2.exportedRouter2)
-server.use('/products',importedRouter.exportedRouter);
+// MongoDB connection
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/ecommerce')
+  .then(() => console.log('MongoDB connected'))
+  .catch(err => console.error('MongoDB connection error:', err));
 
-
-server.listen(8080, () => {
-  console.log("server is running successfully", 8080);
+const PORT = parseInt(process.env.PORT) || 8080;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
-

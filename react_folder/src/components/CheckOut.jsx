@@ -12,7 +12,7 @@ const CheckOut = () => {
       (total, product) => total + product.original_price,
       0
     );
-  
+    
     return (
       <div className={style.container}>
         <h2>Checkout Page</h2>

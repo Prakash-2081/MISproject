@@ -1,10 +1,16 @@
-const mongoose=require('mongoose')
-const Schema=mongoose.Schema;
+const mongoose = require("mongoose");
+const Schema = mongoose.Schema;
 
-const UserSchema=new Schema({
-    name: {type: String, required: true},
-    email: {type: String, required: true, unique: true},
-    password: {type: String, required: true}
-})
-const Usermodel=mongoose.model('userdata',UserSchema);
-module.exports=Usermodel;
+const UserSchema = new Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  role: {
+    type: String,
+    enum: ["user", "admin"], // restrict to two roles
+    default: "user",
+  },
+});
+
+const UserModel = mongoose.model("userdata", UserSchema);
+module.exports = UserModel;

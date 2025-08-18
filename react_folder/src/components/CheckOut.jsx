@@ -6,12 +6,18 @@ import { useNavigate } from 'react-router-dom';
 const CheckOut = () => {
     const { item } = useContext(useContextApi); // Fetch items from context
     const cartItems = item.filter((product) => product.inCart); // Only items added to the cart
-    const navigate=useNavigate();
+    const navigate = useNavigate();
+    
     // Calculate total price
     const totalAmount = cartItems.reduce(
       (total, product) => total + product.original_price,
       0
     );
+    
+    const handlePayment = () => {
+        // Navigate to payment page with total amount as query parameter
+        navigate(`/payment?totalAmount=${totalAmount}`);
+    };
     
     return (
       <div className={style.container}>
@@ -40,11 +46,16 @@ const CheckOut = () => {
                 </tr>
               </tbody>
             </table>
-            <a onClick={() => navigate('/payment')} ><button className="btn btn-success">Pay Now</button></a>
+            <button 
+              className="btn btn-success" 
+              onClick={handlePayment}
+            >
+              Pay Now
+            </button>
           </>
         )}
       </div>
     );
 }
 
-export default CheckOut
+export default CheckOut;

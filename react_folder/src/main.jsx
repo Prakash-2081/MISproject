@@ -12,6 +12,7 @@
   const SignUp=React.lazy(()=>import('./router/SignUp.jsx'))
   const LoginUser=React.lazy(()=>import('./router/LoginUser.jsx'));
   import AdminRoute from './router/AdminRoute';
+import PaymentFailure from './components/PaymentFailure.jsx';
 
 
   const router = createBrowserRouter([
@@ -82,6 +83,14 @@
             </Suspense>
           ),
         }, 
+         {
+        path: "/payment-success",
+        element: <Payment />,
+      },
+      {
+        path: "/payment-failure",
+        element: <PaymentFailure />,
+      }
       ],
     },
   ]);
